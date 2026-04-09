@@ -65,9 +65,10 @@ def get_llm():
     Returns:
         ChatGoogleGenerativeAI: a ready-to-use Gemini LLM instance
     """
-    api_key = os.getenv("GOOGLE_API_KEY")
+    api_key = st.secrets.get("GOOGLE_API_KEY") or os.getenv("GOOGLE_API_KEY")
+
     if not api_key:
-        raise ValueError("GOOGLE_API_KEY is missing. Please add it to your .env file.")
+        raise ValueError("GOOGLE_API_KEY is missing. Please add it to Streamlit secrets or .env file.")
 
     llm = ChatGoogleGenerativeAI(
         model="gemini-2.5-flash",
